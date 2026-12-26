@@ -1,6 +1,8 @@
 [gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://bsfteyqmtq21u" path="res://assets/models/colonial_house.glb" id="2_house"]
+[ext_resource type="Script" path="res://scripts/house_setup.gd" id="3_setup"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -15,18 +17,22 @@ ssil_enabled = false
 sdfgi_enabled = false
 fog_enabled = false
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
-albedo_color = Color(0.42, 0.7, 0.38, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yard"]
+albedo_color = Color(0.55, 0.62, 0.48, 1)
 roughness = 1.0
 diffuse_mode = 3
 specular_mode = 1
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
-material = SubResource("StandardMaterial3D_ground")
-size = Vector2(24, 24)
+[sub_resource type="PlaneMesh" id="PlaneMesh_yard"]
+material = SubResource("StandardMaterial3D_yard")
+size = Vector2(40, 40)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
-size = Vector3(24, 0.2, 24)
+[sub_resource type="BoxShape3D" id="BoxShape3D_yard"]
+size = Vector3(40, 0.2, 40)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.35
+height = 1.8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_player"]
 albedo_color = Color(0.95, 0.55, 0.25, 1)
@@ -36,10 +42,6 @@ specular_mode = 1
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_player"]
 material = SubResource("StandardMaterial3D_player")
-radius = 0.35
-height = 1.8
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.35
 height = 1.8
 
@@ -53,17 +55,21 @@ transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0
 light_energy = 0.85
 shadow_enabled = false
 
-[node name="Ground" type="StaticBody3D" parent="."]
+[node name="Yard" type="StaticBody3D" parent="."]
 
-[node name="Mesh" type="MeshInstance3D" parent="Ground"]
-mesh = SubResource("PlaneMesh_ground")
+[node name="Mesh" type="MeshInstance3D" parent="Yard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+mesh = SubResource("PlaneMesh_yard")
 
-[node name="Collision" type="CollisionShape3D" parent="Ground"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
-shape = SubResource("BoxShape3D_ground")
+[node name="Collision" type="CollisionShape3D" parent="Yard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.26, 0)
+shape = SubResource("BoxShape3D_yard")
+
+[node name="House" parent="." instance=ExtResource("2_house")]
+script = ExtResource("3_setup")
 
 [node name="Player" type="CharacterBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 8)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1.0, -3.4)
 script = ExtResource("1_player")
 
 [node name="Body" type="MeshInstance3D" parent="Player"]
